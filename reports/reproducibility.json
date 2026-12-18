@@ -1,0 +1,8 @@
+{
+    "dataset": "data/diabetes.csv",
+    "dataset_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "random_state": 42,
+    "test_size": 0.2,
+    "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+}
