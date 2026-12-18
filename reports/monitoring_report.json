@@ -1,0 +1,58 @@
+{
+    "project": "Diabetes Prediction",
+    "monitoring_status": "Completed",
+    "total_features": 8,
+    "drift_detected": 0,
+    "no_drift": 8,
+    "drift_threshold": 0.05,
+    "feature_results": [
+        {
+            "Feature": "Pregnancies",
+            "KS Statistic": 0.0333981978933119,
+            "P-value": 0.998268970635508,
+            "Status": "NO DRIFT"
+        },
+        {
+            "Feature": "Glucose",
+            "KS Statistic": 0.0410127331951436,
+            "P-value": 0.979378086299128,
+            "Status": "NO DRIFT"
+        },
+        {
+            "Feature": "BloodPressure",
+            "KS Statistic": 0.0404627945344557,
+            "P-value": 0.981529353031438,
+            "Status": "NO DRIFT"
+        },
+        {
+            "Feature": "SkinThickness",
+            "KS Statistic": 0.0599221625280257,
+            "P-value": 0.7396086529739052,
+            "Status": "NO DRIFT"
+        },
+        {
+            "Feature": "Insulin",
+            "KS Statistic": 0.07963534836499,
+            "P-value": 0.3912515307583187,
+            "Status": "NO DRIFT"
+        },
+        {
+            "Feature": "BMI",
+            "KS Statistic": 0.0576378019374762,
+            "P-value": 0.7819384249128056,
+            "Status": "NO DRIFT"
+        },
+        {
+            "Feature": "DiabetesPedigreeFunction",
+            "KS Statistic": 0.0780278353568255,
+            "P-value": 0.4163971768297045,
+            "Status": "NO DRIFT"
+        },
+        {
+            "Feature": "Age",
+            "KS Statistic": 0.0454333939675959,
+            "P-value": 0.9485696077343876,
+            "Status": "NO DRIFT"
+        }
+    ]
+}
