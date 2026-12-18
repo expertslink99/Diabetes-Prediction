@@ -1,72 +1,8 @@
-name: Diabetes Prediction MLOps CI-CD Pipeline
-
-on:
-  push:
-    branches:
-      - main
-
-  pull_request:
-    branches:
-      - main
-
-  workflow_dispatch:
-
-jobs:
-
-  test:
-    name: Automated Testing
-    runs-on: ubuntu-latest
-
-    steps:
-
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set Up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r docker-requirements.txt
-          pip install pytest httpx
-
-      - name: Run API Tests
-        env:
-          PYTHONPATH: ${{ github.workspace }}
-        run: |
-          pytest -v tests/
-
-  build:
-    name: Build and Push Docker Image
-    needs: test
-
-    if: github.event_name != 'pull_request'
-
-    runs-on: ubuntu-latest
-
-    steps:
-
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set Up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to Docker Hub
-        env:
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-        run: |
-          printf '%s' "$DOCKERHUB_TOKEN" | docker login docker.io \
-            --username "$DOCKERHUB_USERNAME" \
-            --password-stdin
-
-      - name: Build and Push Image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: szabist/diabetes-prediction:latest
+- name: Login to Docker Hub
+  env:
+    DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+    DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+  run: |
+    echo "$DOCKERHUB_TOKEN" | docker login \
+      --username "$DOCKERHUB_USERNAME" \
+      --password-stdin
