@@ -1,0 +1,12 @@
+
+.git
+.dvc
+.dvcignore
+mlruns
+mlflow.db
+*.ipynb
+__pycache__
+*.pyc
+data/
+reports/
+src/
